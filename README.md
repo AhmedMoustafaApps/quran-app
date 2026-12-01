@@ -2,6 +2,19 @@
 
 تطبيق Flutter لقراءة القرآن والاستماع إليه، متجاوب مع الموبايل والتابلت والديسكتوب.
 
+## لقطات من التطبيق
+
+<p align="center">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-light.jpg" width="48%" alt="ديسكتوب - فاتح">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-dark.jpg" width="48%" alt="ديسكتوب - ليلي">
+</p>
+<p align="center">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg" width="24%" alt="موبايل - قائمة السور">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg" width="24%" alt="موبايل - القراءة">
+</p>
+
+**ديمو مباشر:** https://ahmedmoustafaapps.github.io/quran-app/
+
 ## المميزات
 - 114 سورة مع بحث بالاسم أو الرقم
 - نص عثماني بخط Amiri Quran مع تحكم في حجم الخط
