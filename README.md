@@ -31,8 +31,6 @@ flutter run
 - النص والترجمة: [AlQuran Cloud API](https://alquran.cloud/api)
 - الصوت: [Islamic Network CDN](https://islamic.network)
 
-ملاحظة: ملفات index.html و app.js و style.css و manifest.json في الجذر هي النسخة الويب القديمة (HTML/JS) وتشتغل بشكل مستقل.
-
 ---
 
-A responsive Flutter Quran app (read, listen, bookmark, dark mode). This repo has the Dart source only; run `flutter create .` once to generate platform folders. The old plain-HTML version is still in the repo root.
+A responsive Flutter Quran app (read, listen, bookmark, dark mode). This repo has the Dart source only; run `flutter create .` once to generate platform folders.
