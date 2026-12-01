@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'data.dart';
@@ -24,9 +25,11 @@ class QuranApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
         supportedLocales: const [Locale('ar')],
-        localizationsDelegates: const [],
-        builder: (context, child) =>
-            Directionality(textDirection: TextDirection.rtl, child: child!),
+        localizationsDelegates: const [
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
         themeMode: settings.dark ? ThemeMode.dark : ThemeMode.light,
         theme: ThemeData(
           colorSchemeSeed: const Color(0xFF0F766E),
