@@ -7,6 +7,12 @@ import 'reader.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  ErrorWidget.builder = (details) => Material(
+        child: SingleChildScrollView(
+          child: SelectableText(details.exceptionAsString(),
+              textDirection: TextDirection.ltr),
+        ),
+      );
   final prefs = await SharedPreferences.getInstance();
   runApp(QuranApp(repo: QuranRepo(prefs), settings: Settings(prefs)));
 }
