@@ -5,19 +5,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'data.dart';
 import 'reader.dart';
 
-final debugErrors = ValueNotifier<String>('');
-
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  FlutterError.onError = (d) {
-    debugErrors.value = '${debugErrors.value}\n---\n${d.exceptionAsString()}\n${d.stack.toString().split('\n').take(6).join('\n')}';
-  };
-  ErrorWidget.builder = (details) => Material(
-        child: SingleChildScrollView(
-          child: SelectableText(details.exceptionAsString(),
-              textDirection: TextDirection.ltr),
-        ),
-      );
   final prefs = await SharedPreferences.getInstance();
   runApp(QuranApp(repo: QuranRepo(prefs), settings: Settings(prefs)));
 }
@@ -41,25 +30,6 @@ class QuranApp extends StatelessWidget {
           GlobalWidgetsLocalizations.delegate,
           GlobalCupertinoLocalizations.delegate,
         ],
-        builder: (context, child) => Stack(children: [
-          child!,
-          ValueListenableBuilder<String>(
-            valueListenable: debugErrors,
-            builder: (_, v, __) => v.isEmpty
-                ? const SizedBox.shrink()
-                : Positioned(
-                    left: 0, right: 0, bottom: 0, height: 300,
-                    child: Material(
-                      color: Colors.yellow,
-                      child: SingleChildScrollView(
-                        child: SelectableText(v,
-                            textDirection: TextDirection.ltr,
-                            style: const TextStyle(fontSize: 11, color: Colors.black)),
-                      ),
-                    ),
-                  ),
-          ),
-        ]),
         themeMode: settings.dark ? ThemeMode.dark : ThemeMode.light,
         theme: ThemeData(
           colorSchemeSeed: const Color(0xFF0F766E),
