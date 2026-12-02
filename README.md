@@ -28,6 +28,31 @@
 - 900 بكسل أو أكثر (تابلت/ديسكتوب/ويب): قائمة السور على الجانب والقراءة بجانبها
 - عرض النص محدود بـ 820 بكسل والخط يكبر قليلا على الشاشات الكبيرة
 
+## البنية
+المشروع مبني بـ Cubit (حزمة flutter_bloc) وفصل واضح بين الطبقات:
+
+```
+lib/
+  main.dart
+  app.dart
+  core/            الثوابت والثيم وأرقام عربية
+  data/
+    models/        Surah و Ayah و Bookmark
+    quran_repository.dart
+  cubits/
+    settings/      الخط والوضع الليلي والعلامات وآخر موضع
+    surahs/        تحميل السور والبحث
+    reader/        آيات السورة والترجمة
+    audio/         تشغيل السورة أو الآية
+    selection/     السورة المحددة
+  ui/
+    home_page.dart
+    surah_list.dart
+    reader_view.dart
+    widgets/
+test/
+```
+
 ## التشغيل
 المستودع فيه كود Dart فقط (lib و pubspec). ولّد ملفات المنصات مرة واحدة:
 
