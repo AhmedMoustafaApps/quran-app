@@ -26,7 +26,10 @@ jobs:
       - name: Generate web platform files
         run: flutter create --project-name quran_app --org com.ahmed --platforms web .
       - name: Apply app icons
-        run: base64 -d docs/icons.tar.b64 | tar -x -C web
+        run: |
+          base64 -d docs/icons.tar.b64 | tar -x -C web
+          sed -i -e 's/"name": "quran_app"/"name": "Quran"/' -e 's/"short_name": "quran_app"/"short_name": "Quran"/' -e 's/#0175C2/#0A5C4A/g' -e 's/"description": "[^"]*"/"description": "Read and listen to the Quran."/' web/manifest.json
+          sed -i -e 's/<title>[^<]*<\/title>/<title>Quran<\/title>/' -e 's/content="quran_app"/content="Quran"/' web/index.html
       - run: flutter pub get
       - run: flutter build web --release --base-href /quran-app/
       - name: Add README screenshots to the site
