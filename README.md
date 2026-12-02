@@ -1,74 +1,58 @@
-# تطبيق القرآن الكريم (Flutter)
+# Quran App
 
-تطبيق Flutter لقراءة القرآن والاستماع إليه، متجاوب مع الموبايل والتابلت والديسكتوب.
+A Flutter app for reading and listening to the Quran. It runs on phones, tablets and the web.
 
-## لقطات من التطبيق
+Live demo: https://ahmedmoustafaapps.github.io/quran-app/
 
 <p align="center">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-light.jpg" width="48%" alt="ديسكتوب - فاتح">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-dark.jpg" width="48%" alt="ديسكتوب - ليلي">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-light.jpg" width="48%" alt="Desktop, light theme">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-dark.jpg" width="48%" alt="Desktop, dark theme">
 </p>
 <p align="center">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg" width="24%" alt="موبايل - قائمة السور">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg" width="24%" alt="موبايل - القراءة">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg" width="24%" alt="Mobile, surah list">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg" width="24%" alt="Mobile, reader">
 </p>
 
-**ديمو مباشر:** https://ahmedmoustafaapps.github.io/quran-app/
+## Features
 
-## المميزات
-- 114 سورة مع بحث بالاسم أو الرقم
-- نص عثماني بخط Amiri Quran مع تحكم في حجم الخط
-- ترجمة إنجليزية اختيارية (Sahih International)
-- استماع للسورة كاملة أو لكل آية (مشاري العفاسي) مع تشغيل متتابع
-- علامات مرجعية ومتابعة القراءة من آخر موضع
-- وضع ليلي، وتخزين محلي للسور بعد فتحها
+- All 114 surahs, searchable by name or number
+- Uthmani text with adjustable font size
+- Optional English translation (Sahih International)
+- Audio for a full surah or a single ayah, recited by Mishary Alafasy
+- Bookmarks and a resume card that returns you to where you stopped
+- Dark mode
+- Surahs are cached locally after the first load
 
-## التجاوب
-- أقل من 900 بكسل (موبايل): قائمة السور ثم شاشة القراءة
-- 900 بكسل أو أكثر (تابلت/ديسكتوب/ويب): قائمة السور على الجانب والقراءة بجانبها
-- عرض النص محدود بـ 820 بكسل والخط يكبر قليلا على الشاشات الكبيرة
+On screens narrower than 900 px the app shows the surah list and opens the reader as a separate page. On wider screens both sit side by side.
 
-## البنية
-المشروع مبني بـ Cubit (حزمة flutter_bloc) وفصل واضح بين الطبقات:
+## Project structure
+
+State is managed with Cubit from `flutter_bloc`.
 
 ```
 lib/
-  main.dart
-  app.dart
-  core/            الثوابت والثيم وأرقام عربية
-  data/
-    models/        Surah و Ayah و Bookmark
-    quran_repository.dart
-  cubits/
-    settings/      الخط والوضع الليلي والعلامات وآخر موضع
-    surahs/        تحميل السور والبحث
-    reader/        آيات السورة والترجمة
-    audio/         تشغيل السورة أو الآية
-    selection/     السورة المحددة
-  ui/
-    home_page.dart
-    surah_list.dart
-    reader_view.dart
-    widgets/
-test/
+  core/       constants, theme, Arabic digit helper
+  data/       models and the repository that talks to the API and cache
+  cubits/     settings, surahs, reader, audio, selection
+  ui/         pages and widgets
+test/         cubit tests and a widget test
 ```
 
-## التشغيل
-المستودع فيه كود Dart فقط (lib و pubspec). ولّد ملفات المنصات مرة واحدة:
+## Running it
+
+The repo contains only the Dart sources. Generate the platform folders once, then run:
 
 ```
-flutter create --project-name quran_app --org com.ahmed --platforms android,ios,web .
+flutter create --project-name quran_app --platforms android,ios,web .
 flutter pub get
 flutter run
 ```
 
-على أندرويد، فعّل الإنترنت في `android/app/src/main/AndroidManifest.xml` لو ظهر خطأ شبكة في نسخة release:
-`<uses-permission android:name="android.permission.INTERNET"/>`
+Run the tests with `flutter test`.
 
-## المصادر
-- النص والترجمة: [AlQuran Cloud API](https://alquran.cloud/api)
-- الصوت: [Islamic Network CDN](https://islamic.network)
+On Android release builds, make sure the manifest declares the internet permission.
 
----
+## Data sources
 
-A responsive Flutter Quran app (read, listen, bookmark, dark mode). This repo has the Dart source only; run `flutter create .` once to generate platform folders.
+- Text and translation: [AlQuran Cloud API](https://alquran.cloud/api)
+- Audio: [Islamic Network CDN](https://islamic.network)
