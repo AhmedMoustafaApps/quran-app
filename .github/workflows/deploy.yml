@@ -25,6 +25,8 @@ jobs:
           cache: true
       - name: Generate web platform files
         run: flutter create --project-name quran_app --org com.ahmed --platforms web .
+      - name: Apply app icons
+        run: base64 -d docs/icons.tar.b64 | tar -x -C web
       - run: flutter pub get
       - run: flutter build web --release --base-href /quran-app/
       - name: Add README screenshots to the site
