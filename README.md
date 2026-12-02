@@ -9,8 +9,8 @@ Live demo: https://ahmedmoustafaapps.github.io/quran-app/
   <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-dark.jpg" width="48%" alt="Desktop, dark theme">
 </p>
 <p align="center">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg" width="24%" alt="Mobile, surah list">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg" width="24%" alt="Mobile, reader">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg" width="28%" alt="Mobile, surah list">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg" width="28%" alt="Mobile, reader">
 </p>
 
 ## Features
