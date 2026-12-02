@@ -12,23 +12,29 @@ class AudioCubit extends Cubit<AudioState> {
       : _player = player ?? AudioPlayer(),
         super(const AudioState()) {
     _subscriptions = [
-      _player.playerStateStream.listen(_onPlayerState),
+      _player.playingStream.listen(_onPlaying),
+      _player.processingStateStream.distinct().listen(_onProcessing),
     ];
   }
 
   final AudioPlayer _player;
-  late final List<StreamSubscription<PlayerState>> _subscriptions;
+  late final List<StreamSubscription<Object>> _subscriptions;
   List<Ayah> _ayahs = const [];
+  int _token = 0;
+  int _armedToken = -1;
 
   void attach(List<Ayah> ayahs) => _ayahs = ayahs;
 
-  void _onPlayerState(PlayerState playerState) {
+  void _onPlaying(bool playing) {
     if (isClosed) return;
-    emit(state.copyWith(playing: playerState.playing));
-    if (playerState.processingState == ProcessingState.completed &&
-        !state.surahMode) {
-      _playNext();
-    }
+    emit(state.copyWith(playing: playing));
+  }
+
+  void _onProcessing(ProcessingState processing) {
+    if (isClosed || processing != ProcessingState.completed) return;
+    if (state.surahMode || _armedToken != _token) return;
+    _armedToken = -1;
+    _playNext();
   }
 
   Future<void> playAyah(int index) async {
@@ -43,13 +49,21 @@ class AudioCubit extends Cubit<AudioState> {
   }
 
   Future<void> _start(String url) async {
+    final token = ++_token;
+    _armedToken = -1;
     try {
+      await _player.stop();
+      if (token != _token) return;
       await _player.setUrl(url);
+      if (token != _token) return;
+      _armedToken = token;
       unawaited(_player.play());
     } catch (_) {
-      emit(state.copyWith(errorCount: state.errorCount + 1));
+      if (token == _token) {
+        emit(state.copyWith(errorCount: state.errorCount + 1));
+      }
     }
-    if (!isClosed) emit(state.copyWith(busy: false));
+    if (!isClosed && token == _token) emit(state.copyWith(busy: false));
   }
 
   void _playNext() {
