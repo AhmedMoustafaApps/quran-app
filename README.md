@@ -5,12 +5,12 @@ A Flutter app for reading and listening to the Quran. It runs on phones, tablets
 Live demo: https://ahmedmoustafaapps.github.io/quran-app/
 
 <p align="center">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-light.jpg?v=2" width="48%" alt="Desktop, light theme">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-dark.jpg?v=2" width="48%" alt="Desktop, dark theme">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-light.jpg?v=3" width="48%" alt="Desktop, light theme">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/desktop-dark.jpg?v=3" width="48%" alt="Desktop, dark theme">
 </p>
 <p align="center">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg?v=2" width="28%" alt="Mobile, surah list">
-  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg?v=2" width="28%" alt="Mobile, reader">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-list.jpg?v=3" width="28%" alt="Mobile, surah list">
+  <img src="https://ahmedmoustafaapps.github.io/quran-app/screenshots/mobile-reader.jpg?v=3" width="28%" alt="Mobile, reader">
 </p>
 
 ## Features
