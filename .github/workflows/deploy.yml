@@ -1,0 +1,51 @@
+name: Deploy Flutter web to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Generate web platform files
+        run: flutter create --project-name quran_app --org com.ahmed --platforms web .
+      - name: Apply app icons
+        run: |
+          base64 -d docs/icons.tar.b64 | tar -x -C web
+          sed -i -e 's/"name": "quran_app"/"name": "Quran"/' -e 's/"short_name": "quran_app"/"short_name": "Quran"/' -e 's/#0175C2/#0A5C4A/g' -e 's/"description": "[^"]*"/"description": "Read and listen to the Quran."/' web/manifest.json
+          sed -i -e 's/<title>[^<]*<\/title>/<title>Quran<\/title>/' -e 's/content="quran_app"/content="Quran"/' web/index.html
+      - run: flutter pub get
+      - run: flutter build web --release --base-href /quran-app/
+      - name: Add README screenshots to the site
+        run: |
+          mkdir -p build/web/screenshots
+          base64 -d docs/screenshots.tar.b64 | tar -x -C build/web/screenshots
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
