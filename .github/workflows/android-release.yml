@@ -1,0 +1,55 @@
+name: Android release build
+
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Generate Android platform files
+        run: flutter create --org com.egyptstudio --project-name quran_app --platforms android .
+
+      - name: Apply app settings
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 docs/android_setup.py
+
+      - name: Build app bundle
+        run: |
+          flutter pub get
+          flutter build appbundle --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-release-aab
+          path: build/app/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+
+      - name: Publish AAB to artifact branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan ci-artifact
+          git add -f build/app/outputs/bundle/release/app-release.aab
+          git commit -m "CI artifact: release AAB"
+          git push -f origin ci-artifact
